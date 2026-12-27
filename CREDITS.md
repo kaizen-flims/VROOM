@@ -22,8 +22,8 @@ The following works are shown via the artists’ Sketchfab pages. No copies of t
 
 ## Other assets
 
-- Launch WebP covers in `public/images` are AI-generated illustrations made for VROOM. Shapes, trims and markings may differ from the credited 3D model or the real vehicle.
+- Launch WebP covers in `public/images` and studio posters in `public/exhibits` are AI-generated illustrations made for VROOM. Shapes, trims and markings may differ from the credited 3D model or the real vehicle.
 - Typefaces [Inter](https://github.com/rsms/inter) and [Barlow Condensed](https://github.com/jpt/barlow) via Fontsource, SIL Open Font License. Font licences are included in the build.
 - [Three.js](https://github.com/mrdoob/three.js) uses the MIT licence. [Draco](https://github.com/google/draco) uses Apache 2.0. Third-party notices are shipped with the static build.
-- The initial layout study referenced [Hero Modern by brijr on 21st.dev](https://21st.dev/@brijr/components/hero-modern). The showroom uses original HTML, CSS, icon paths and interaction code.
+- The showroom adapts the responsive section structure of [Hero Modern by brijr on 21st.dev](https://21st.dev/@brijr/components/hero-modern). The [Product Wheel Hero preview by lousens](https://21st.dev/@lousens/components/product-wheel-hero) inspired the vehicle composition. The layered artwork, carousel and transitions were built for VROOM.
 - Brand names identify the vehicles. VROOM is an independent community project.

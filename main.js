@@ -2,7 +2,10 @@ import "@fontsource/barlow-condensed/latin-700.css";
 import "@fontsource/barlow-condensed/latin-800-italic.css";
 import "@fontsource/inter/latin-500.css";
 import "@fontsource/inter/latin-700.css";
+import "@fontsource/inter/latin-900.css";
 import "./style.css";
+import "./showroom.css";
+import { art, artwork } from "./exhibits.js";
 import { icon } from "./icons";
 import { embed } from "./model";
 import { categories, featured, legacy } from "./catalog";
@@ -91,12 +94,16 @@ function save(id) {
 }
 const bookmark = (v) =>
   `<button class="circle save" data-save="${v.id}">${icon("bookmark")}</button>`;
+function measurement(value, unit, tag = "span") {
+  const label = `<${tag}>${unit}</${tag}>`;
+  return unit === "Mach" ? `${label} ${value}` : `${value} ${label}`;
+}
 function specs(v) {
   const def = group(v.category).stats;
   return `<dl class="stats">${Object.entries(def)
     .map(
       ([key, [label, unit]]) =>
-        `<div><dt>${label}</dt><dd>${v.stats[key]} <span>${unit}</span></dd></div>`,
+        `<div><dt>${label}</dt><dd>${measurement(v.stats[key], unit)}</dd></div>`,
     )
     .join("")}</dl>`;
 }
@@ -112,39 +119,74 @@ const viewButton = (v) =>
   );
 function feature() {
   const v = byId(featured[slide]);
-  return `<img class="hero-image ${v.id}" src="${img(v.id)}" fetchpriority="high" alt="${esc(v.make + " " + v.name)}">
- <div class="wrap hero-copy"><div class="intro">
- <div class="eyebrow"><i></i>${esc(v.make)}</div>
- <h1 class="${v.id}">${esc(v.name)}</h1>
+  const { top, bottom } = art[v.id];
+  return `<div class="poster" data-machine="${v.id}" style="--sky:${top};--ground:${bottom}">
+ ${artwork(v.id)}
+ <div class="wrap caption">
+ <div class="identity"><a class="type-label" href="#/collection/${v.category}">${group(v.category).title}</a>
+ <h1><a href="${href(v)}" title="Vehicle details" aria-label="${esc(v.make)} ${esc(v.name)}">${esc(v.name)} ${icon("up")}</a></h1></div>
  ${specs(v)}
- <div class="actions">${viewButton(v)}<a class="btn secondary" href="${href(v)}">Details ${icon("up")}</a>${bookmark(v)}</div>
- </div></div>`;
-}
-function carousel() {
-  return `<div class="wrap carousel">
- <div class="strip" aria-label="Featured machines">${featured.map((id, i) => `<button data-slide="${i}" aria-label="Show ${esc(byId(id).name)}" aria-pressed="${i === slide}">${poster(byId(id))}</button>`).join("")}</div>
- <div class="controls"><div class="position"><b>${stringifyId(slide + 1)}</b><span style="--pct:${(100 * (slide + 1)) / featured.length}%"></span>${stringifyId(featured.length)}</div>
- ${act("prev", "Previous vehicle", icon("left"))}${act("next", "Next vehicle", icon("right"))}</div>
+ <div class="actions">${viewButton(v)}${bookmark(v)}</div>
+ </div>
  </div>`;
 }
-function go(i) {
+function carousel() {
+  return `<div class="turn">${act("prev", "Previous vehicle", icon("left"))}${act("next", "Next vehicle", icon("right"))}</div>
+ <div class="sequence" role="group" aria-label="Choose featured vehicle">
+ <span class="current">${stringifyId(slide + 1)}</span>
+ ${featured.map((id, i) => `<button data-slide="${i}" aria-label="Show ${esc(byId(id).name)}" title="${esc(byId(id).name)}" aria-pressed="${i === slide}"></button>`).join("")}
+ <span>${stringifyId(featured.length)}</span></div>`;
+}
+let request = 0;
+async function go(i) {
   if (route !== "") return;
-  slide = (i + featured.length) % featured.length;
-  $("#featured").innerHTML = feature();
+  const dest = (i + featured.length) % featured.length;
+  const ticket = ++request;
+  if (dest === slide) return;
+  const img = new Image();
+  img.src = "./exhibits/" + featured[dest] + ".webp";
+  try {
+    await img.decode();
+  } catch {
+    if (request === ticket) notify("Could not load image. Please try again.");
+    return;
+  }
+  if (ticket !== request || route !== "") return;
+  const layer = $("#featured");
+  layer.parentNode.classList.remove("debut");
+  layer.querySelectorAll(".leaving").forEach((item) => item.remove());
+  const old = layer.querySelector(".poster");
+  if (old.contains(document.activeElement))
+    document
+      .querySelector('[data-slide="' + dest + '"]')
+      .focus({ preventScroll: true });
+  const forward = i > slide;
+  slide = dest;
+  old.classList.remove("entering");
+  old.setAttribute("inert", "");
+  old.setAttribute("aria-hidden", "true");
+  old.classList.add("leaving");
+  layer.insertAdjacentHTML("beforeend", feature());
+  const next = layer.lastElementChild;
+  next.style.setProperty("--direction", forward ? 1 : -1);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) old.remove();
+  else {
+    next.classList.add("entering");
+    setTimeout(() => {
+      old.remove();
+      next.classList.remove("entering");
+    }, 760);
+  }
   $$("[data-slide]").forEach((b, j) =>
     b.setAttribute("aria-pressed", j === slide),
   );
-  $(".position b").textContent = stringifyId(slide + 1);
-  $(".position span").style.setProperty(
-    "--pct",
-    (100 * (slide + 1)) / featured.length + "%",
-  );
+  $(".current").textContent = stringifyId(slide + 1);
   updateBookmarks();
 }
 const banner = () =>
   `<section class="join"><div><div class="eyebrow"><i></i>Community</div><h2>What should we add next?</h2><p>Suggest a vehicle, correct a spec or share a model you made.</p></div><a href="#/community" class="btn secondary">Get involved ${icon("right")}</a></section>`;
 function showroom() {
-  main.innerHTML = `<section class="hero" aria-label="Featured vehicles" aria-roledescription="carousel"><div id="featured" aria-live="polite" aria-atomic="true">${feature()}</div>${carousel()}</section>
+  main.innerHTML = `<section class="hero debut" aria-label="Featured vehicles" aria-roledescription="carousel"><div id="featured" aria-live="polite" aria-atomic="true">${feature()}</div>${carousel()}</section>
  <div class="wrap lower"><div class="section-title"><h2>Browse by category</h2><a href="#/collection" class="inline">View all ${all.length} ${icon("right")}</a></div>
  <div class="categories">${Object.entries(categories)
    .map(
@@ -219,7 +261,8 @@ function compare(key, left, right) {
  <div class="pair">${column(a, 0)}${column(b, 1)}</div>
  ${Object.entries(group(cat).stats)
    .map(([k, [label, unit]]) => {
-     const item = (v) => `<span>${v.stats[k]} <small>${unit}</small></span>`;
+     const item = (v) =>
+       `<span>${measurement(v.stats[k], unit, "small")}</span>`;
      return `<div class="comparison">${item(a)}<b>${label}</b>${item(b)}</div>`;
    })
    .join("")}
@@ -354,6 +397,7 @@ function menu(open) {
   b.innerHTML = icon(open ? "close" : "menu");
 }
 function render() {
+  request++;
   const [page, x, y, z] = location.hash.replace(/^#\/?/, "").split("/");
   route = page;
   if (modal.open) modal.close();
@@ -367,6 +411,7 @@ function render() {
     route = "";
     showroom();
   }
+  document.body.classList.toggle("on-stage", !route);
   const navPage = route === "vehicle" ? "collection" : route;
   $$("#nav a,#garage").forEach((a) => {
     if (a.hash === "#/" + navPage) a.setAttribute("aria-current", "page");

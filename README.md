@@ -2,7 +2,7 @@
 
 [**Open the showroom**](https://vroom-showroom.premlightroom90.chatgpt.site/) · [Compare vehicles](https://vroom-showroom.premlightroom90.chatgpt.site/#/compare) · [Contribute](CONTRIBUTING.md) · [Report a problem](https://github.com/kaizen-flims/VROOM/issues/new/choose)
 
-[![VROOM — Porsche 911 GT3 RS in the mountains](public/images/gt3.webp)](https://vroom-showroom.premlightroom90.chatgpt.site/)
+[![VROOM — Porsche 911 GT3 RS in the red studio](public/exhibits/gt3.webp)](https://vroom-showroom.premlightroom90.chatgpt.site/)
 
 An open vehicle collection for people who notice the details. See how the Porsche's rear wing hangs from above, compare the spans of two aircraft or build a garage of your favourites.
 
@@ -24,7 +24,7 @@ npm ci
 npm run dev
 ```
 
-`npm test` validates entries, covers, references and the studio asset. `npm run build` runs validation first and writes a static site to `dist/`. Use `npm run preview` to inspect that build. No API keys or account needed. Hash routes work on a static host under a subdirectory.
+`npm test` validates entries, covers, featured posters, references and the studio asset. `npm run build` runs validation first and writes a static site to `dist/`. Use `npm run preview` to inspect that build. No API keys or account needed. Hash routes work on a static host under a subdirectory.
 
 ## Build the collection
 

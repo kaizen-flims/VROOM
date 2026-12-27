@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, lstatSync } from "node:fs";
 import assert from "node:assert/strict";
 import { categories, featured, legacy } from "../catalog.js";
+import { art } from "../exhibits.js";
 
 const entries = new Map(),
   names = new Set();
@@ -47,14 +48,7 @@ for (const name of readdirSync("vehicles")) {
   for (const [key, val] of Object.entries(v.stats))
     assert(Number.isFinite(val) && val > 0, name + " invalid " + key);
   const cover = "public/images/" + id + ".webp";
-  assert(lstatSync(cover).isFile(), cover);
-  const img = readFileSync(cover);
-  assert(
-    img.length <= 512 * 1024 &&
-      img.toString("ascii", 0, 4) === "RIFF" &&
-      img.toString("ascii", 8, 12) === "WEBP",
-    cover + " expected WebP under 512 KiB",
-  );
+  checkImage(cover);
   entries.set(id, v);
 }
 for (const [key, c] of Object.entries(categories)) {
@@ -71,6 +65,23 @@ for (const [key, c] of Object.entries(categories)) {
 for (const id of [...featured, ...legacy])
   assert(entries.has(id), "Missing " + id);
 assert.equal(new Set(featured).size, featured.length);
+function checkImage(cover) {
+  assert(lstatSync(cover).isFile(), cover);
+  const img = readFileSync(cover);
+  assert(
+    img.length <= 512 * 1024 &&
+      img.toString("ascii", 0, 4) === "RIFF" &&
+      img.toString("ascii", 8, 12) === "WEBP",
+    cover + " expected WebP under 512 KiB",
+  );
+}
+for (const id of featured) {
+  assert(
+    art[id]?.word && art[id]?.edge && art[id]?.top && art[id]?.bottom,
+    "Missing poster data for " + id,
+  );
+  checkImage("public/exhibits/" + id + ".webp");
+}
 const glb = readFileSync("public/models/gt3.glb");
 assert.equal(glb.toString("ascii", 0, 4), "glTF");
 assert.equal(glb.readUInt32LE(8), glb.length);
@@ -81,5 +92,5 @@ assert(
 );
 console.log(
   entries.size +
-    " vehicles validated, including category references, covers and Porsche studio asset.",
+    " vehicles validated, including category references, covers, featured posters and Porsche studio asset.",
 );
