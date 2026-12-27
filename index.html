@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>VROOM — Machine showroom</title>
+  </head>
+  <body>
+    <header>
+      <button id="home" aria-label="Vroom home"><i></i>VROOM</button>
+      <nav>
+        <button id="show" class="active">Showroom</button
+        ><button id="collection">Collection</button>
+      </nav>
+      <button id="garage"><span>Garage</span><b>0</b></button>
+    </header>
+    <main>
+      <section id="hero" aria-label="Featured vehicle">
+        <div class="meta">
+          <span id="category"></span><span id="number"></span>
+        </div>
+        <h1></h1>
+        <button id="picture" aria-label="Open 3D model"></button>
+        <button class="arrow" id="prev" aria-label="Previous vehicle">←</button
+        ><button class="arrow" id="next" aria-label="Next vehicle">→</button>
+        <div id="info">
+          <div>
+            <small id="maker"></small>
+            <h2></h2>
+          </div>
+          <div id="stats"></div>
+          <div class="actions">
+            <button id="explore">Explore 3D</button
+            ><button id="save" aria-label="Save to garage"></button>
+          </div>
+        </div>
+      </section>
+      <section id="cards" aria-label="Choose category"></section>
+    </main>
+    <dialog>
+      <div class="top">
+        <h3></h3>
+        <button id="close" aria-label="Close">×</button>
+      </div>
+      <div id="panel"></div>
+    </dialog>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
