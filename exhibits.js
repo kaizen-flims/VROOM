@@ -26,9 +26,14 @@ export const art = {
     edge: "M40 238L130 215L166 194Q217 178 304 190L560 237Q601 236 621 199L651 139L672 144L673 263L685 275L862 315L50 318Z",
   },
 };
-export function artwork(id) {
+export function artwork(id, base = document.baseURI) {
   const { word, edge } = art[id];
-  const src = "./exhibits/" + id + ".webp";
+  // CSS resolves the edge fills relative to the compiled stylesheet in assets/.
+  // Give all three layers one absolute URL, including on subdirectory hosts.
+  const src = new URL("./exhibits/" + id + ".webp", base).href.replaceAll(
+    "'",
+    "%27",
+  );
   return `<div class="print" aria-hidden="true">
  <div class="plate" style="--art:url('${src}')">
  <div class="backdrop"><img src="${src}" fetchpriority="high" alt=""></div>

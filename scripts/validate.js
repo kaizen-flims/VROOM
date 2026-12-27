@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, lstatSync } from "node:fs";
 import assert from "node:assert/strict";
 import { categories, featured, legacy } from "../catalog.js";
-import { art } from "../exhibits.js";
+import { art, artwork } from "../exhibits.js";
 
 const entries = new Map(),
   names = new Set();
@@ -81,6 +81,18 @@ for (const id of featured) {
     "Missing poster data for " + id,
   );
   checkImage("public/exhibits/" + id + ".webp");
+  const base = "https://example.org/VROOM/";
+  const src = base + "exhibits/" + id + ".webp";
+  const poster = artwork(id, base + "#/");
+  assert(
+    poster.includes("--art:url('" + src + "')"),
+    "Poster edge fills must resolve from the page for " + id,
+  );
+  assert(
+    poster.includes('src="' + src + '"') &&
+      poster.includes('href="' + src + '"'),
+    "Poster layers must share a URL for " + id,
+  );
 }
 const glb = readFileSync("public/models/gt3.glb");
 assert.equal(glb.toString("ascii", 0, 4), "glTF");
