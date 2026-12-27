@@ -1,0 +1,16 @@
+{
+  "category": "planes",
+  "make": "Airbus",
+  "name": "A380",
+  "edition": "Double-deck widebody",
+  "story": "Two rows of windows run almost the full length of the fuselage. Compare the front profile with the 747 to see the effect of a full upper deck.",
+  "stats": {
+    "mach": 0.85,
+    "span": 79.8,
+    "length": 72.7
+  },
+  "source": "https://www.airbus.com/sites/g/files/jlcbta136/files/2021-11/EN-Airbus-A380-Facts-and-Figures-Nov%2520-2021.pdf#page=3",
+  "model": "https://sketchfab.com/3d-models/a380-43885cfaa8b9413e8ccfe1019f5b7788",
+  "artist": "manilov.ap",
+  "imageCredit": "VROOM · AI illustration"
+}

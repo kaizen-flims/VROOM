@@ -1,0 +1,16 @@
+{
+  "category": "cars",
+  "make": "McLaren",
+  "name": "P1",
+  "edition": "3.8 L twin-turbo V8 hybrid",
+  "story": "The black roof wraps around a teardrop cabin. Trace the curve of the doors to see how the body channels air into the side intakes.",
+  "stats": {
+    "power": 916,
+    "sprint": 2.8,
+    "speed": 350
+  },
+  "source": "https://images-stag.jazelc.com/uploads/mclarenlongisland-m2e/P1_Technical_Specification.pdf#page=1",
+  "model": "https://sketchfab.com/3d-models/2014-mclaren-p1-bdf89a13ec0b48beb698f7b658073d2a",
+  "artist": "Ddiaz Design",
+  "imageCredit": "VROOM · AI illustration"
+}

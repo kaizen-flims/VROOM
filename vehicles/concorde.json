@@ -1,0 +1,16 @@
+{
+  "category": "planes",
+  "make": "Aérospatiale / BAC",
+  "name": "Concorde",
+  "edition": "Supersonic transport · UK & France",
+  "story": "Follow the curved leading edge from the nose to the wingtips. The long delta wing and drooping nose made the airliner unmistakable even in silhouette.",
+  "stats": {
+    "mach": 2,
+    "span": 25.5,
+    "length": 62.1
+  },
+  "source": "https://www.britishairways.com/content/en/us/information/about-ba/history-and-heritage/celebrating-concorde",
+  "model": "https://sketchfab.com/3d-models/concorde-6d95290363474798a429a38bbf9ad49d",
+  "artist": "manilov.ap",
+  "imageCredit": "VROOM · AI illustration"
+}

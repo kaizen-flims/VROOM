@@ -3,47 +3,69 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>VROOM — Machine showroom</title>
+    <meta property="og:title" content="VROOM — A community of machines" />
+    <meta
+      property="og:description"
+      content="Compare 12 vehicles, explore artist-built 3D models and contribute to the archive."
+    />
+    <meta
+      property="og:image"
+      content="https://raw.githubusercontent.com/kaizen-flims/VROOM/main/public/images/gt3.webp"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>VROOM — Explore machines in 3D</title>
+    <meta name="theme-color" content="#0b0d10" />
+    <meta
+      name="description"
+      content="Explore supercars, superbikes, fighter jets and airliners in 3D. Compare specifications, build your garage and contribute to the open VROOM collection."
+    />
+    <link rel="icon" href="./vroom.svg" />
+    <link
+      rel="preload"
+      as="image"
+      href="./images/gt3.webp"
+      fetchpriority="high"
+    />
   </head>
   <body>
+    <a class="skip" href="#main">Skip to content</a>
     <header>
-      <button id="home" aria-label="Vroom home"><i></i>VROOM</button>
-      <nav>
-        <button id="show" class="active">Showroom</button
-        ><button id="collection">Collection</button>
-      </nav>
-      <button id="garage"><span>Garage</span><b>0</b></button>
-    </header>
-    <main>
-      <section id="hero" aria-label="Featured vehicle">
-        <div class="meta">
-          <span id="category"></span><span id="number"></span>
+      <div class="wrap bar">
+        <a class="logo" href="#/" aria-label="VROOM home"
+          ><img src="./vroom.svg" alt="" />VROOM</a
+        >
+        <nav id="nav" aria-label="Main">
+          <a href="#/">Showroom</a><a href="#/collection">Collection</a
+          ><a href="#/compare">Compare</a><a href="#/community">Community</a>
+        </nav>
+        <div class="tools">
+          <button
+            data-act="search"
+            aria-label="Search vehicles"
+            title="Search vehicles (/)"
+          ></button
+          ><a href="#/garage" id="garage" aria-label="My garage"></a
+          ><button
+            data-act="menu"
+            aria-label="Toggle navigation"
+            aria-controls="nav"
+            aria-expanded="false"
+          ></button>
         </div>
-        <h1></h1>
-        <button id="picture" aria-label="Open 3D model"></button>
-        <button class="arrow" id="prev" aria-label="Previous vehicle">←</button
-        ><button class="arrow" id="next" aria-label="Next vehicle">→</button>
-        <div id="info">
-          <div>
-            <small id="maker"></small>
-            <h2></h2>
-          </div>
-          <div id="stats"></div>
-          <div class="actions">
-            <button id="explore">Explore 3D</button
-            ><button id="save" aria-label="Save to garage"></button>
-          </div>
-        </div>
-      </section>
-      <section id="cards" aria-label="Choose category"></section>
-    </main>
-    <dialog>
-      <div class="top">
-        <h3></h3>
-        <button id="close" aria-label="Close">×</button>
       </div>
-      <div id="panel"></div>
-    </dialog>
+    </header>
+    <main id="main" tabindex="-1"></main>
+    <footer>
+      <div class="wrap">
+        <a class="logo" href="#/"><img src="./vroom.svg" alt="" />VROOM</a
+        ><span>A community project by Kaizen</span>
+        <a href="#/community">Contribute</a
+        ><a href="https://github.com/kaizen-flims/VROOM">GitHub ↗</a>
+      </div>
+    </footer>
+    <dialog id="modal" aria-labelledby="modal-title"></dialog>
+    <div role="status" id="toast"></div>
+    <noscript>Enable JavaScript to browse the VROOM collection.</noscript>
     <script type="module" src="./main.js"></script>
   </body>
 </html>

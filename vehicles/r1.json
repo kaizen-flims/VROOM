@@ -1,0 +1,16 @@
+{
+  "category": "bikes",
+  "make": "Yamaha",
+  "name": "YZF-R1",
+  "edition": "2022 EU · Inline-four",
+  "story": "The slim running lights sit above the main headlights. From the front, the opening between them gives the nose its distinctive split profile.",
+  "stats": {
+    "power": 200,
+    "displacement": 998,
+    "torque": 113.3
+  },
+  "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2022/YZF1000R1/Factsheets/2022-YZF1000R1_en.pdf#page=4",
+  "model": "https://sketchfab.com/3d-models/2022-yamaha-r1-9caf5493d79d47aeacdec415b312fd5e",
+  "artist": "Hari Prasath R",
+  "imageCredit": "VROOM · AI illustration"
+}

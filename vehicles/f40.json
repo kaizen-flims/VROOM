@@ -1,0 +1,16 @@
+{
+  "category": "cars",
+  "make": "Ferrari",
+  "name": "F40",
+  "edition": "2.9 L twin-turbo V8",
+  "story": "The rear wing looks like a continuation of the bodywork. From behind, the slotted engine cover and three central exhaust outlets come into view.",
+  "stats": {
+    "power": 478,
+    "sprint": 4.1,
+    "speed": 324
+  },
+  "source": "https://made-in-maranello.fr/en/model/ferrari-f40",
+  "model": "https://sketchfab.com/3d-models/1987-ferrari-f40-80b0cdeb364b4223a006f3be12f16dc4",
+  "artist": "Ddiaz Design",
+  "imageCredit": "VROOM · AI illustration"
+}

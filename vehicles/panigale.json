@@ -1,0 +1,16 @@
+{
+  "category": "bikes",
+  "make": "Ducati",
+  "name": "Panigale V4",
+  "edition": "2025 EU · 90° V4",
+  "story": "The fairing wraps tightly around the V4. Move around to the front to see how far the paired winglets extend beyond the nose.",
+  "stats": {
+    "power": 216,
+    "displacement": 1103,
+    "torque": 120.9
+  },
+  "source": "https://media.ducati.com/dam/MY25_Panigale_V4_EU_UC662332.pdf#page=1",
+  "model": "https://sketchfab.com/3d-models/ducati-panigale-v4-47f87e3d70f644289e34cbff91255d0c",
+  "artist": "ROY",
+  "imageCredit": "VROOM · AI illustration"
+}

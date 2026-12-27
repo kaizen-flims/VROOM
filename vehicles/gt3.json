@@ -1,0 +1,16 @@
+{
+  "category": "cars",
+  "make": "Porsche",
+  "name": "911 GT3 RS",
+  "edition": "992 · 4.0 L flat-six",
+  "story": "The swan-neck wing rises above the roof. Look through its uprights to see how the air can move along the underside without meeting a support.",
+  "stats": {
+    "power": 525,
+    "sprint": 3.2,
+    "speed": 296
+  },
+  "source": "https://www.porsche.com/international/models/911/911-gt3-rs/911-gt3-rs/",
+  "model": "https://sketchfab.com/3d-models/porsche-gt3-rs-e738eae819c34d19a31dd066c45e0f3d",
+  "artist": "Black Snow",
+  "imageCredit": "VROOM · AI illustration"
+}

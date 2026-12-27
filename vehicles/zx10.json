@@ -1,0 +1,16 @@
+{
+  "category": "bikes",
+  "make": "Kawasaki",
+  "name": "Ninja ZX-10R",
+  "edition": "2025 EU · Inline-four",
+  "story": "The narrow headlights leave room for a central air intake. Look along the sides of the nose for the small winglets set into the fairing.",
+  "stats": {
+    "power": 203,
+    "displacement": 998,
+    "torque": 114.9
+  },
+  "source": "https://www.kawasaki.co.uk/en/Motorcycles/Supersport_Sport/ninja_zx-10r-2025.html",
+  "model": "https://sketchfab.com/3d-models/kawasaki-ninja-zx10r-2021-2b8c4ecdac4d46f68de1c6e0f27d6e6a",
+  "artist": "Imanuel Sinyo Septa",
+  "imageCredit": "VROOM · AI illustration"
+}

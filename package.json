@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build --base=./",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node scripts/validate.js",
+    "prebuild": "npm test"
   },
   "dependencies": {
     "three": "0.180.0",

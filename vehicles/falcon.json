@@ -1,0 +1,16 @@
+{
+  "category": "jets",
+  "make": "General Dynamics",
+  "name": "F-16 Fighting Falcon",
+  "edition": "Single-engine · United States",
+  "story": "A single vertical tail and the large intake under the cockpit define the profile. Look for the raised bubble canopy above the fuselage.",
+  "stats": {
+    "mach": 2,
+    "span": 9.8,
+    "length": 14.8
+  },
+  "source": "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104505/f-16-fighting-falcon/",
+  "model": "https://sketchfab.com/3d-models/f-16-fighting-falcon-f4a4568d8a624026a675090852fb9546",
+  "artist": "k.botond431",
+  "imageCredit": "VROOM · AI illustration"
+}

@@ -1,0 +1,16 @@
+{
+  "category": "jets",
+  "make": "Eurofighter",
+  "name": "Typhoon",
+  "edition": "Twin-engine · Europe",
+  "story": "The two small foreplanes sit just below the cockpit. From above, their shape echoes the much larger delta wing behind them.",
+  "stats": {
+    "mach": 2,
+    "span": 10.95,
+    "length": 15.96
+  },
+  "source": "https://world.eurofighter.com/the-aircraft/performance",
+  "model": "https://sketchfab.com/3d-models/eurofighter-typhoon-0f6ece650f534c1c86cc12ae81591f02",
+  "artist": "Sam Morse-Brown",
+  "imageCredit": "VROOM · AI illustration"
+}
